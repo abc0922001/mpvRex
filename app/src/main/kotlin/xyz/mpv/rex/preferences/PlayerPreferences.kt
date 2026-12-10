@@ -130,7 +130,7 @@ class PlayerPreferences(
   val bottomControlsBelowSeekbar = preferenceStore.getBoolean("bottom_controls_below_seekbar", false)
   val playbackControlsPosition = preferenceStore.getEnum("playback_controls_position", PlaybackControlsPosition.Center)
   val showSeekBarWhenSeeking = preferenceStore.getBoolean("show_seekbar_when_seeking", false)
-  val whiteSeekBar = preferenceStore.getBoolean("white_seekbar", false)
+  val whiteSeekBar = preferenceStore.getBoolean("white_seekbar", true)
   val showSeekbarChapters = preferenceStore.getBoolean("show_seekbar_chapters", true)
   val showSeekbarReadAhead = preferenceStore.getBoolean("show_seekbar_read_ahead", true)
   val hideOsdText = preferenceStore.getBoolean("hide_osd_text_v2", false)
@@ -178,4 +178,16 @@ class PlayerPreferences(
 
   // More sheet last opened tab
   val lastMoreSheetTab = preferenceStore.getInt("last_more_sheet_tab", 0)
+
+  // The More sheet tab order changed when Stats moved to the end, so a stored index now points at a
+  // different tab. Drop it once instead of opening returning users on the wrong page. Runs after
+  // lastMoreSheetTab exists, which is why it is not in the init block above.
+  private val moreSheetTabOrderMigrated = preferenceStore.getBoolean("more_sheet_tab_order_migrated", false)
+
+  init {
+    if (!moreSheetTabOrderMigrated.get()) {
+      lastMoreSheetTab.delete()
+      moreSheetTabOrderMigrated.set(true)
+    }
+  }
 }

@@ -302,6 +302,8 @@
     <string name="pref_gesture_instant_controls_toggle_off_summary">Controls wait for the double-tap window, so seeking never flashes them.</string>
     <string name="pref_gesture_prevent_seekbar_tap_title">Prevent Seeking on Accidental Taps</string>
     <string name="pref_gesture_prevent_seekbar_tap_summary">Video will only seek by dragging the seekbar, not by tapping it.</string>
+    <string name="pref_gesture_four_finger_tap_title">Four-finger tap to open the More menu</string>
+    <string name="pref_gesture_four_finger_tap_summary">Tap the player with four fingers to open the More menu.</string>
     <string name="pref_gesture_use_relative_seeking_title">Use Relative Seeking</string>
     <string name="pref_gesture_use_relative_seeking_summary">Seek relative to drag start position instead of absolute finger position.</string>
     <string name="pref_gesture_enable_release_to_cancel_title">Enable "Release to cancel"</string>
@@ -333,7 +335,15 @@
     <string name="pref_decoder_gpu_next_purple_screen_fix">If you experience purple screens, try to disable opengl-pbo in Advanced settings (mpv.conf):</string>
     <string name="pref_decoder_gpu_next_enable_anyway">Enable Anyway</string>
     <string name="pref_decoder_debanding_title">Debanding</string>
-    <string name="pref_decoder_yuv420p_title">Use YUV420P pixel format</string>
+    <string name="pref_decoder_advanced_rendering_title">Advanced rendering</string>
+    <string name="pref_decoder_advanced_rendering_summary">Experimental options for troubleshooting. May increase heat and battery use.</string>
+    <string name="pref_decoder_advanced_rendering_warning">These settings change how video is rendered on your device. They are for troubleshooting and for users who know what they cost. Experimental options run extra GPU work while you watch, which makes the device warmer and drains the battery faster. If the picture breaks, scroll down and reset.</string>
+    <string name="pref_decoder_advanced_rendering_renderer_section">Renderer</string>
+    <string name="pref_decoder_advanced_rendering_effects_section">Upscaling and tone mapping</string>
+    <string name="pref_decoder_advanced_rendering_gpu_load_hint">High GPU load. Warmer device, faster battery drain.</string>
+    <string name="pref_decoder_advanced_rendering_reset_section">Troubleshooting</string>
+    <string name="pref_decoder_advanced_rendering_reset_title">Reset advanced settings</string>
+    <string name="pref_decoder_advanced_rendering_reset_summary">Restores every option on this screen to its default, including anything that may have broken the picture. Takes effect on the next video you open.</string>    <string name="pref_decoder_yuv420p_title">Use YUV420P pixel format</string>
     <string name="pref_decoder_yuv420p_summary">May fix black screens on some video codecs, can also improve performance at the cost of quality</string>
     <string name="pref_decoder_vulkan_title">Use Vulkan</string>
     <string name="pref_decoder_vulkan_summary">Enable Vulkan rendering on supported devices (may improve performance)</string>
@@ -782,6 +792,8 @@
     <string name="play_recently_played_or_first">Play recently played or first video</string>
     <string name="pref_appearance_hide_play_fab_show_in_header_title">Show play in header</string>
     <string name="pref_appearance_hide_play_fab_show_in_header_summary">Hide the floating play button and show a play icon in the top bar instead</string>
+    <string name="pref_appearance_compact_list_headers_title">Compact list headers</string>
+    <string name="pref_appearance_compact_list_headers_summary">Use a small top bar on lists instead of the large title that expands as you scroll.</string>
     <string name="toggle_menu">Toggle menu</string>
     <string name="close">Close</string>
     <string name="copy">Copy</string>
@@ -1155,6 +1167,7 @@
     <string name="btn_label_background_playback">Background Playback</string>
     <string name="btn_label_ambient_mode">Ambience Mode</string>
     <string name="btn_label_sleep_timer">Sleep Timer</string>
+    <string name="btn_label_filters">Filters</string>
     <string name="btn_label_quality">Video Quality</string>
     <string name="btn_label_previous">Previous</string>
     <string name="btn_label_play_pause">Play / Pause</string>
@@ -1163,6 +1176,17 @@
 
     <!-- In-player layout editor -->
     <string name="player_layout_editor_open">Edit layout</string>
+    <string name="player_layout_share_include_style">Include style</string>
+    <string name="player_layout_share_copy">Copy layout</string>
+    <string name="player_layout_share_paste">Paste layout</string>
+    <string name="player_layout_share_copied">Layout copied</string>
+    <string name="player_layout_share_invalid">Not a valid layout</string>
+    <string name="player_layout_share_nothing_to_paste">Clipboard is empty</string>
+    <string name="player_layout_share_apply_title">Apply as</string>
+    <string name="player_layout_share_apply_landscape">Horizontal</string>
+    <string name="player_layout_share_apply_portrait">Vertical</string>
+    <string name="player_layout_share_apply_both">Both</string>
+    <string name="player_layout_editor_no_more_button_body">You\'ve removed the three-dot button. To open the More menu without it, tap the player with four fingers.</string>
     <string name="player_layout_editor_title">Edit player controls</string>
     <string name="player_layout_editor_cancel">Cancel</string>
     <string name="player_layout_editor_done">Done</string>
@@ -1215,7 +1239,7 @@
     <string name="player_sheets_tab_controls">Controls</string>
     <string name="player_sheets_tab_aesthetics">Aesthetics</string>
     <string name="player_sheets_tab_gestures">Gestures</string>
-    <string name="player_sheets_tab_settings">Settings</string>
+    <string name="player_sheets_tab_stats">Stats</string>
     <string name="player_sheets_tab_interaction">Interaction</string>
     <string name="anime4k_not_available_high_res">Not available for 4K/8K video</string>
     <string name="player_sheets_extended_controls_title">Extended Controls</string>

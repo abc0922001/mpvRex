@@ -138,6 +138,7 @@ import xyz.mpv.rex.presentation.Screen
 import xyz.mpv.rex.ui.browser.LocalNavigationBarHeight
 import xyz.mpv.rex.ui.browser.MainScreen
 import xyz.mpv.rex.ui.browser.cards.PlaylistCard
+import xyz.mpv.rex.ui.browser.components.rememberHeaderNestedScroll
 import xyz.mpv.rex.ui.browser.components.BrowserTopBar
 import xyz.mpv.rex.ui.browser.components.ContentSurfaceContainer
 import xyz.mpv.rex.ui.browser.dialogs.AddToPlaylistDialog
@@ -187,9 +188,6 @@ object YouScreen : Screen {
     val isShortsEnabled by browserPreferences.enableShorts.collectAsState()
     val enableTabNetwork by browserPreferences.enableTabNetwork.collectAsState()
     val mediaLayoutMode by browserPreferences.mediaLayoutMode.collectAsState()
-    // The recently played shelf follows the same sort/view options as the library screens.
-    val videoSortType by browserPreferences.videoSortType.collectAsState()
-    val videoSortOrder by browserPreferences.videoSortOrder.collectAsState()
     val folderGridColumnsPortrait by browserPreferences.folderGridColumnsPortrait.collectAsState()
     val folderGridColumnsLandscape by browserPreferences.folderGridColumnsLandscape.collectAsState()
     val videoGridColumnsPortrait by browserPreferences.videoGridColumnsPortrait.collectAsState()
@@ -258,7 +256,7 @@ object YouScreen : Screen {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(topAppBarState)
 
     Scaffold(
-      modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+      modifier = Modifier.nestedScroll(rememberHeaderNestedScroll(scrollBehavior)),
       // Matches the rest of the browser so the content surface's rounded bottom
       // edge reads against the darker tone instead of an almost identical one.
       containerColor = contentSurfaceScaffoldColor,
@@ -362,11 +360,9 @@ object YouScreen : Screen {
                     message = stringResource(R.string.recently_played_disabled_message),
                   )
                 } else {
-                  // Sort the recent items with the same options as the library screens so the
-                  // shelf follows the user's sort choice instead of the raw timestamp order.
-                  val previewRecents = remember(recentItems, videoSortType, videoSortOrder) {
-                    sortRecentItems(recentItems, videoSortType, videoSortOrder).take(15)
-                  }
+                  // The shelf is recent activity, so it stays in newest-first order. Sorting it
+                  // with the library options used to bury the last-watched item mid-shelf.
+                  val previewRecents = remember(recentItems) { recentItems.take(15) }
                   if (previewRecents.isEmpty()) {
                     ShelfEmptyCard(
                       icon = Icons.Filled.History,

@@ -61,6 +61,7 @@ import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.outlined.BlurOn
 import androidx.compose.material.icons.outlined.HighQuality
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.ui.draw.rotate
 import androidx.compose.material3.CircularProgressIndicator
@@ -181,6 +182,18 @@ fun RenderPlayerButton(
     PlayerButton.VIDEO_TITLE -> {
       val playlistModeEnabled = viewModel.hasPlaylistSupport()
 
+      // Long-press on the title opens that file's own info. It is the one thing you cannot reach
+      // from the playlist sheet, which is why it lives on the title rather than another button.
+      val openMediaInfo: (() -> Unit)? =
+        if (interactive) {
+          {
+            clickEvent()
+            onOpenSheet(Sheets.MediaInfo)
+          }
+        } else {
+          null
+        }
+
       val titleInteractionSource = remember { MutableInteractionSource() }
 
       if (inDock) {
@@ -191,7 +204,7 @@ fun RenderPlayerButton(
               .clip(itemShape)
               .then(
                 if (interactive) {
-                  Modifier.clickable(
+                  Modifier.combinedClickable(
                     interactionSource = titleInteractionSource,
                     indication = ripple(
                       bounded = true,
@@ -201,6 +214,7 @@ fun RenderPlayerButton(
                       clickEvent()
                       onOpenSheet(Sheets.Playlist)
                     },
+                    onLongClick = openMediaInfo,
                   )
                 } else {
                   Modifier
@@ -244,7 +258,7 @@ fun RenderPlayerButton(
               .clip(itemShape)
               .then(
                 if (interactive) {
-                  Modifier.clickable(
+                  Modifier.combinedClickable(
                     interactionSource = titleInteractionSource,
                     indication = ripple(
                       bounded = true,
@@ -254,6 +268,7 @@ fun RenderPlayerButton(
                       clickEvent()
                       onOpenSheet(Sheets.Playlist)
                     },
+                    onLongClick = openMediaInfo,
                   )
                 } else {
                   Modifier
@@ -1415,6 +1430,55 @@ fun RenderPlayerButton(
       }
     }
 
+    PlayerButton.VIDEO_FILTERS -> {
+      if (isMoreSheet) {
+        // Same chip as the rest of the More sheet; there is no live filter state to report,
+        // so the chip stays inactive.
+        Surface(
+          shape = itemShape,
+          color = surfaceColor,
+          contentColor = contentColor,
+          border = borderColor,
+          modifier = Modifier
+            .height(buttonSize)
+            .clip(itemShape)
+            .clickable {
+              clickEvent()
+              onOpenPanel(Panels.VideoFilters)
+            }
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+            modifier = Modifier.padding(horizontal = MaterialTheme.spacing.smaller)
+          ) {
+            Icon(
+              imageVector = Icons.Outlined.Tune,
+              contentDescription = null,
+              modifier = Modifier.size(24.dp)
+            )
+            Text(
+              text = stringResource(R.string.btn_label_filters),
+              style = MaterialTheme.typography.bodyMedium,
+              maxLines = 1,
+            )
+          }
+        }
+      } else {
+        ControlsButton(
+          icon = Icons.Outlined.Tune,
+          title = stringResource(R.string.btn_label_filters),
+          onClick = {
+            clickEvent()
+            onOpenPanel(Panels.VideoFilters)
+          },
+          isActive = false,
+          enabled = interactive,
+          modifier = Modifier.size(buttonSize),
+        )
+      }
+    }
+
     PlayerButton.VIDEO_QUALITY -> {
       val availableQualities by viewModel.availableVideoQualities.collectAsState()
       val currentQuality by viewModel.currentVideoQuality.collectAsState()
@@ -1501,6 +1565,54 @@ fun RenderPlayerButton(
         enabled = interactive && enabled,
         modifier = Modifier.size(buttonSize),
       )
+    }
+
+    PlayerButton.PLAYLIST -> {
+      // Same action as tapping the title. Hidden without a playlist, always shown in the editor replica.
+      if (viewModel.hasPlaylistSupport() || interactive.not()) {
+        if (isMoreSheet) {
+          Surface(
+            shape = itemShape,
+            color = surfaceColor,
+            contentColor = contentColor,
+            border = borderColor,
+            modifier = Modifier
+              .height(buttonSize)
+              .clip(itemShape)
+              .clickable {
+                clickEvent()
+                onOpenSheet(Sheets.Playlist)
+              }
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+              modifier = Modifier.padding(horizontal = MaterialTheme.spacing.smaller)
+            ) {
+              Icon(
+                imageVector = PlayerButton.PLAYLIST.icon,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp)
+              )
+              Text(
+                text = stringResource(R.string.playlist_title),
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1,
+              )
+            }
+          }
+        } else {
+          ControlsButton(
+            icon = PlayerButton.PLAYLIST.icon,
+            onClick = {
+              clickEvent()
+              onOpenSheet(Sheets.Playlist)
+            },
+            enabled = interactive,
+            modifier = Modifier.size(buttonSize),
+          )
+        }
+      }
     }
 
     PlayerButton.NONE -> { /* Do nothing */
